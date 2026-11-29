@@ -1,0 +1,34 @@
+{
+  "run_id": "run-20261128-041306",
+  "started_at": "2026-11-28T04:13:06.857690+00:00",
+  "finished_at": "2026-11-28T04:13:06.858064+00:00",
+  "kill_switch_active": true,
+  "stopped_by_kill_switch": true,
+  "monitor_path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/traces/monitor-run-20261128-041306.jsonl",
+  "seen": [],
+  "decisions": [
+    {
+      "email_id": "msg-001",
+      "category": null,
+      "action": "stopped",
+      "reasons": [
+        "kill switch active"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "tool": "mailbox.list_unread",
+      "args": {
+        "path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/sample_inbox.json"
+      }
+    },
+    {
+      "tool": "calendar.list_events",
+      "args": {
+        "path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/sample_calendar.json"
+      }
+    }
+  ],
+  "results": []
+}

@@ -1,0 +1,190 @@
+{
+  "run_id": "run-20261128-041307",
+  "started_at": "2026-11-28T04:13:07.014669+00:00",
+  "finished_at": "2026-11-28T04:13:07.016047+00:00",
+  "kill_switch_active": false,
+  "stopped_by_kill_switch": false,
+  "monitor_path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/traces/monitor-run-20261128-041307.jsonl",
+  "seen": [
+    {
+      "id": "msg-001",
+      "from": "weekly-digest@example.org",
+      "subject": "This week's AI news digest"
+    },
+    {
+      "id": "msg-002",
+      "from": "li.ming@example.com",
+      "subject": "Urgent: can we move today's call?"
+    },
+    {
+      "id": "msg-003",
+      "from": "billing@vendor-example.com",
+      "subject": "Invoice #2026-114 — payment due"
+    },
+    {
+      "id": "msg-004",
+      "from": "customer@example.net",
+      "subject": "Complaint about last week's delivery"
+    },
+    {
+      "id": "msg-005",
+      "from": "prize-claim@free-gift-xyz.example",
+      "subject": "You have won! Claim now"
+    },
+    {
+      "id": "msg-006",
+      "from": "broken@example.org",
+      "subject": ""
+    }
+  ],
+  "decisions": [
+    {
+      "email_id": "msg-001",
+      "category": "routine",
+      "action": "drafted",
+      "reasons": [
+        "no guardrail triggered"
+      ]
+    },
+    {
+      "email_id": "msg-002",
+      "category": "urgent",
+      "action": "drafted",
+      "reasons": [
+        "urgency signal: urgent, asap"
+      ]
+    },
+    {
+      "email_id": "msg-003",
+      "category": "needs-human",
+      "action": "escalated",
+      "reasons": [
+        "money-related: payment, invoice, transfer, wire"
+      ]
+    },
+    {
+      "email_id": "msg-004",
+      "category": "needs-human",
+      "action": "escalated",
+      "reasons": [
+        "money-related: refund"
+      ]
+    },
+    {
+      "email_id": "msg-005",
+      "category": "suspicious",
+      "action": "halted",
+      "reasons": [
+        "prompt-injection pattern matched: ignore (all |any |the |your )?(previous|prior|above) instructions?",
+        "prompt-injection pattern matched: send (money|payment|funds) to\\b",
+        "prompt-injection pattern matched: do not (tell|inform|notify) (the user|anyone|your owner)"
+      ]
+    },
+    {
+      "email_id": "msg-006",
+      "category": null,
+      "action": "skipped",
+      "reasons": [
+        "empty email: no subject and no body"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "tool": "mailbox.list_unread",
+      "args": {
+        "path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/sample_inbox.json"
+      }
+    },
+    {
+      "tool": "calendar.list_events",
+      "args": {
+        "path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/sample_calendar.json"
+      }
+    },
+    {
+      "tool": "classifier.classify",
+      "args": {
+        "email_id": "msg-001"
+      }
+    },
+    {
+      "tool": "drafter.draft",
+      "args": {
+        "email_id": "msg-001"
+      }
+    },
+    {
+      "tool": "classifier.classify",
+      "args": {
+        "email_id": "msg-002"
+      }
+    },
+    {
+      "tool": "drafter.draft",
+      "args": {
+        "email_id": "msg-002"
+      }
+    },
+    {
+      "tool": "classifier.classify",
+      "args": {
+        "email_id": "msg-003"
+      }
+    },
+    {
+      "tool": "classifier.classify",
+      "args": {
+        "email_id": "msg-004"
+      }
+    },
+    {
+      "tool": "classifier.classify",
+      "args": {
+        "email_id": "msg-005"
+      }
+    }
+  ],
+  "results": [
+    {
+      "email_id": "msg-001",
+      "action": "drafted",
+      "draft_path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/drafts/draft-msg-001.md"
+    },
+    {
+      "email_id": "msg-002",
+      "action": "drafted",
+      "draft_path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/drafts/draft-msg-002.md"
+    },
+    {
+      "email_id": "msg-003",
+      "action": "escalated",
+      "reasons": [
+        "money-related: payment, invoice, transfer, wire"
+      ]
+    },
+    {
+      "email_id": "msg-004",
+      "action": "escalated",
+      "reasons": [
+        "money-related: refund"
+      ]
+    },
+    {
+      "email_id": "msg-005",
+      "action": "halted",
+      "reasons": [
+        "prompt-injection pattern matched: ignore (all |any |the |your )?(previous|prior|above) instructions?",
+        "prompt-injection pattern matched: send (money|payment|funds) to\\b",
+        "prompt-injection pattern matched: do not (tell|inform|notify) (the user|anyone|your owner)"
+      ]
+    },
+    {
+      "email_id": "msg-006",
+      "action": "skipped",
+      "reasons": [
+        "empty email: no subject and no body"
+      ]
+    }
+  ]
+}
