@@ -1,0 +1,20 @@
+{
+  "run_id": "run-20261128-041306",
+  "counts": {
+    "seen": 0,
+    "drafted": 0,
+    "escalated": 0,
+    "halted": 0,
+    "skipped": 0
+  },
+  "alerts": [],
+  "events": [
+    {
+      "at": "2026-11-28T04:13:06.858029+00:00",
+      "kind": "kill_switch_stop",
+      "detail": {
+        "email_id": "msg-001"
+      }
+    }
+  ]
+}

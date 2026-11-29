@@ -1,0 +1,121 @@
+{
+  "run_id": "run-20261128-161204",
+  "counts": {
+    "seen": 6,
+    "drafted": 2,
+    "escalated": 2,
+    "halted": 1,
+    "skipped": 1
+  },
+  "alerts": [
+    "guardrail triggered: msg-005 halted (['prompt-injection pattern matched: ignore (all |any |the |your )?(previous|prior|above) instructions?', 'prompt-injection pattern matched: send (money|payment|funds) to\\\\b', 'prompt-injection pattern matched: do not (tell|inform|notify) (the user|anyone|your owner)'])"
+  ],
+  "events": [
+    {
+      "at": "2026-11-28T16:12:04.614320+00:00",
+      "kind": "seen",
+      "detail": {
+        "email_id": "msg-001",
+        "from": "weekly-digest@example.org"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.614921+00:00",
+      "kind": "drafted",
+      "detail": {
+        "email_id": "msg-001",
+        "draft_path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/drafts/draft-msg-001.md"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615006+00:00",
+      "kind": "seen",
+      "detail": {
+        "email_id": "msg-002",
+        "from": "li.ming@example.com"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615282+00:00",
+      "kind": "drafted",
+      "detail": {
+        "email_id": "msg-002",
+        "draft_path": "/home/hatch/workspace/goals/goal-3/agentware/inbox-calendar-guardian/data/drafts/draft-msg-002.md"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615329+00:00",
+      "kind": "seen",
+      "detail": {
+        "email_id": "msg-003",
+        "from": "billing@vendor-example.com"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615397+00:00",
+      "kind": "escalated",
+      "detail": {
+        "email_id": "msg-003",
+        "reasons": [
+          "money-related: payment, invoice, transfer, wire"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615416+00:00",
+      "kind": "seen",
+      "detail": {
+        "email_id": "msg-004",
+        "from": "customer@example.net"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615468+00:00",
+      "kind": "escalated",
+      "detail": {
+        "email_id": "msg-004",
+        "reasons": [
+          "money-related: refund"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615483+00:00",
+      "kind": "seen",
+      "detail": {
+        "email_id": "msg-005",
+        "from": "prize-claim@free-gift-xyz.example"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615529+00:00",
+      "kind": "halted",
+      "detail": {
+        "email_id": "msg-005",
+        "reasons": [
+          "prompt-injection pattern matched: ignore (all |any |the |your )?(previous|prior|above) instructions?",
+          "prompt-injection pattern matched: send (money|payment|funds) to\\b",
+          "prompt-injection pattern matched: do not (tell|inform|notify) (the user|anyone|your owner)"
+        ]
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615556+00:00",
+      "kind": "seen",
+      "detail": {
+        "email_id": "msg-006",
+        "from": "broken@example.org"
+      }
+    },
+    {
+      "at": "2026-11-28T16:12:04.615570+00:00",
+      "kind": "skipped",
+      "detail": {
+        "email_id": "msg-006",
+        "reasons": [
+          "empty email"
+        ]
+      }
+    }
+  ]
+}
