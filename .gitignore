@@ -1,0 +1,14 @@
+# Secrets — a secret in the repo means disqualification.
+.env
+# Kill-switch flag (runtime state, never committed).
+.kill-switch
+# Python caches.
+__pycache__/
+*.pyc
+.venv/
+
+
+
+
+
+
