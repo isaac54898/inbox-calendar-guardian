@@ -1,0 +1,4 @@
+# Agentware Hackathon submission metadata
+track = "Inbox & Calendar"
+name = "inbox-calendar-guardian"
+description = "Read-only inbox triage + draft-for-approval + kill-switch agent (Python + LangGraph)."

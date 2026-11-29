@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inbox-calendar-guardian"
+version = "0.1.0"
+description = "Read-only inbox triage + draft-for-approval + kill-switch agent (Agentware Hackathon, Inbox & Calendar track)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

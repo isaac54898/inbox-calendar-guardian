@@ -1,0 +1,4 @@
+# Optional. The core pipeline runs on the Python standard library alone;
+# install this only for the LangGraph version of the same nodes
+# (graph.build_langgraph()).
+langgraph>=0.2
